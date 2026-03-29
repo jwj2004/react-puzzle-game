@@ -1,0 +1,176 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --bg: #f5f7fa;
+  --card: #fff;
+  --text: #333;
+  --sub: #666;
+  --main: #165DFF;
+  --hover: #0e4bdb;
+  --empty: #e0e0e0;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --border: #eee;
+}
+
+:root.dark {
+  --bg: #181818;
+  --card: #242424;
+  --text: #f5f5f5;
+  --sub: #ccc;
+  --main: #4080ff;
+  --hover: #6699ff;
+  --empty: #333;
+  --shadow: 0 4px 12px rgba(0,0,0,0.2);
+  --border: #333;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1 {
+  color: var(--main);
+  font-size: clamp(22px, 5vw, 28px);
+}
+
+.info-bar {
+  width: 100%;
+  background: var(--card);
+  padding: 14px 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  font-size: clamp(16px, 4vw, 18px);
+  font-weight: 600;
+}
+
+.best {
+  text-align: center;
+  margin-top: 8px;
+  color: var(--sub);
+  font-size: clamp(14px, 3.5vw, 16px);
+}
+
+.control {
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+button, select {
+  padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 14px);
+  border-radius: 12px;
+  border: none;
+  font-size: clamp(14px, 3.5vw, 16px);
+  cursor: pointer;
+}
+
+button {
+  background: var(--main);
+  color: white;
+}
+
+button:hover {
+  background: var(--hover);
+}
+
+select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.share-tip {
+  text-align: center;
+  color: #00bc8c;
+  font-size: 14px;
+}
+
+/* 核心：3×3、4×4、5×5 完美自适应 */
+.board {
+  width: min(95vw, 520px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  gap: 3px;
+  background: var(--card);
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.tile {
+  border-radius: 8px;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tile.empty {
+  background: var(--empty);
+  cursor: default;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.modal-box button {
+  margin: 8px;
+}
+
+@media (max-width: 480px) {
+  .board {
+    width: 96vw;
+    padding: 6px;
+    gap: 2px;
+  }
+  .tile {
+    border-radius: 6px;
+  }
+}
